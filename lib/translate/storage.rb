@@ -216,8 +216,7 @@ class Translate::Storage
   end
 
   # Return a path to the dump file of the locale provided
-  def application_mode_file_path locale = locale
-    File.join(Translate::Storage.root_dir, "config", "locales", "#{locale}.yml")
+  def application_mode_file_path(target_locale = self.locale)
+    File.join(Translate::Storage.root_dir, "config", "locales", "#{target_locale}.yml")
   end
 end
-

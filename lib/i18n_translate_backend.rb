@@ -28,9 +28,14 @@ module I18n
         protected
 
         def deep_add_metadata value, metadata
-          value.each_pair do |key, v|
+          value.each_pair do |_key, v|
             v = deep_add_metadata(v, metadata) if v.is_a?(Hash)
-            v.instance_variable_set(:@metadata, metadata.clone)
+            begin
+              v.instance_variable_set(:@metadata, metadata.clone)
+            rescue RuntimeError, TypeError
+              # Ruby 2.3 does not allow instance variables on immediate values
+              # like Integer, true, false, nil, or symbols.
+            end
           end
         end
     end
